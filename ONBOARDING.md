@@ -18,7 +18,10 @@ Welcome to BSRA-CV! This is the order to read things in and get set up.
    - [detection-team/README.md](detection-team/README.md)
    - [integration-team/README.md](integration-team/README.md)
    - [testing-deployment-team/README.md](testing-deployment-team/README.md)
-4. [GLOSSARY.md](GLOSSARY.md) — if a term in any of the above is
+4. [The reproduction guide](testing-deployment-team/docs/reproduction_guide.md):
+   a hands-on walk through the whole system, from setup to the ROS 2
+   nodes, that ends with you having run every piece yourself.
+5. [GLOSSARY.md](GLOSSARY.md) — if a term in any of the above is
    unfamiliar (TORSO-21, mAP, ROS 2 node, ONNX, ...), it's probably
    defined here.
 
@@ -31,6 +34,9 @@ cd BSRA-CV
 source venv/bin/activate    # do this in every new shell
 python scripts/quickstart.py
 ```
+
+On Windows, `setup.sh` doesn't run: follow the Windows steps in the
+[reproduction guide](testing-deployment-team/docs/reproduction_guide.md#part-1-set-up-your-laptop).
 
 If `quickstart.py` prints a handful of detections, your environment
 works. Read its docstring — it's honest about what it does and doesn't

@@ -68,7 +68,9 @@ Progress markers reflect what's visible in the repo as of Oct 1.
   investigate ONNX export (`deployment/export_onnx.py`; *done early,
   Nov 16: see [ONNX export](#onnx-export)*) and, if the
   future onboard computer is NVIDIA-based, begin studying TensorRT.
-- **Week 12** — Compile final documentation (`docs/`) covering training,
+- **Week 12** *(drafts, Nov 28: [reproduction guide](docs/reproduction_guide.md),
+  [camera day checklist](docs/camera_day_checklist.md) and
+  [demo plan](docs/demo_plan.md))* — Compile final documentation (`docs/`) covering training,
   testing, dataset preparation, and inference, so a new member could
   reproduce the whole system, and prep the end-of-semester perception
   demo. *End-of-semester milestone (team-wide): a working, documented

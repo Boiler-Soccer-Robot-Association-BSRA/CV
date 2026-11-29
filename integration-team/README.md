@@ -113,8 +113,14 @@ It prints projected positions and the frame rate against the 10 Hz
 target. `--params` is `calibrate.py`'s output with a `mount:` section
 (`calibration/CALIBRATION_GUIDE.md`, Step 6).
 
-**Run the nodes** (inside ROS 2 Jazzy, with the root `requirements.txt`
-installed in the Python that ROS uses):
+**Run the nodes** inside ROS 2 Jazzy. No ROS 2 install? `ros_ws/pixi.toml`
+sets one up in `ros_ws/.pixi/` with everything the nodes import, on
+Windows, macOS or Linux and without admin rights: `cd integration-team/ros_ws`,
+`pixi install`, `pixi run build` (on Windows, from a Visual Studio
+Developer PowerShell), then `pixi shell` in each terminal. Step by step:
+[the reproduction guide's Part 9](../testing-deployment-team/docs/reproduction_guide.md#part-9-run-it-inside-ros-2).
+With your own ROS 2 install, the root `requirements.txt` must be installed
+in the Python that ROS uses:
 
 ```bash
 cd integration-team/ros_ws && colcon build && source install/setup.bash && cd ../..
@@ -145,17 +151,27 @@ Each node's docstring lists its parameters. Things to know:
 - **The nodes are run as scripts**, not installed by `colcon`: the
   `my_robot_controller` package only builds the messages.
 
-**What has and hasn't been run (Nov 16).** No machine used so far has
-ROS 2, and CI doesn't either. Tested without ROS
+**First run inside ROS 2 (Nov 28).** On Windows 11 with ROS 2 Jazzy from
+`ros_ws/pixi.toml`: `colcon build` of the messages, both nodes with the
+real `rclpy`, images passed between the two processes, and
+`ros2 topic echo /perception/objects` showing `PerceptionObject` messages.
+With full 1920x1200 frames and both nodes on one laptop CPU (Intel Core
+Ultra 7 255HX), the perception node kept up with the camera node at about
+20 frames/s, above the 10 Hz target. That run used the stock `yolov8n.pt`,
+which has the same architecture and size as `multiclass_v2`; no code
+changes were needed. Note that `ros2 topic hz /perception/objects` counts
+messages, one per object, so it reads much higher than the frame rate:
+the perception node's own log line gives frames/s. Not yet done:
+`multiclass_v2` itself inside ROS 2, a live camera as the source, and
+anything on the robot's computer.
+
+**What was tested before that (Nov 16).** CI has no ROS 2. Tested without ROS
 (`testing-deployment-team/tests/test_ros2_nodes.py`): frame sources, image
 conversion, detect + project against a synthetic camera, and both nodes
 wired together through a fake `rclpy`. `pipeline.py` was also run on real
 test-set footage with `multiclass_v2` on a MacBook CPU (M3 Max): 26–28
 frames/s with the `.pt`, 42–46 with the dynamic ONNX export, at 320x240
-and at 1920x1200, video decoding included. **Not yet done:** running the
-two nodes inside ROS 2 (the real `rclpy`, `colcon build` of the messages,
-image transport between processes, `ros2 topic hz`), and anything on the
-robot's computer. The first run inside ROS 2 should expect small fixes.
+and at 1920x1200, video decoding included.
 
 ## Setup
 

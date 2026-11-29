@@ -1,0 +1,50 @@
+# ROS 2 Jazzy plus everything the perception nodes import, in one folder,
+# with no admin rights and no system changes (RoboStack, via conda-forge).
+# Works on Windows, macOS (Apple Silicon) and Linux.
+#
+#   pixi install        # once: ~3 GB into integration-team/ros_ws/.pixi/ (gitignored)
+#   pixi run build      # build the message package (Windows: in a VS Developer PowerShell)
+#   pixi shell          # a terminal with ROS 2 on its PATH
+#
+# Then source the build (install\setup.bat on Windows, source
+# install/setup.bash elsewhere) and run the nodes from the repo root as in
+# integration-team/README.md. Delete .pixi/ to remove it all.
+#
+# torch and OpenCV come from conda-forge, not pip, on purpose: mixing a pip
+# torch with ROS's conda libraries loads two OpenMP runtimes and crashes.
+
+[workspace]
+name = "bsra-ros2"
+channels = ["robostack-jazzy", "conda-forge"]
+platforms = ["win-64", "osx-arm64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+ros-jazzy-ros-base = "*"
+ros-jazzy-cv-bridge = "*"
+ros-jazzy-ros2topic = "*"
+ros-jazzy-rosidl-default-generators = "*"
+colcon-common-extensions = "*"
+cmake = "*"
+ninja = "*"
+pkg-config = "*"
+setuptools = "*"
+pytorch-cpu = "*"
+torchvision = "*"
+pyyaml = "*"
+
+[pypi-dependencies]
+ultralytics = "==8.4.157"  # same pin as the root requirements.txt
+
+# Windows uses Visual Studio's compiler (see the build note above).
+[target.linux-64.dependencies]
+compilers = "*"
+make = "*"
+
+[target.osx-arm64.dependencies]
+compilers = "*"
+make = "*"
+
+[tasks]
+# --base-paths src: colcon would otherwise also find every ROS package inside .pixi/.
+build = "colcon build --base-paths src --merge-install --cmake-args -G Ninja -DCMAKE_BUILD_TYPE=Release"
